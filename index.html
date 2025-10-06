@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flores Amarillas para Ti 💛</title>
+ <body>
+
+</html>
+  <style>
+    :root{
+      --bg: linear-gradient(180deg,#ffeabf,#fff8e6);
+      --petal: #FFD54A;
+      --center: #FFB300;
+      --stem: #4CAF50;
+      --leaf: #388E3C;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:'Segoe UI',sans-serif;
+    }
+    body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      background:var(--bg);
+      padding:20px;
+    }
+
+    .garden{
+      width:min(900px,95vw);
+      padding:20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .flower-card{
+      background:rgba(255,255,255,0.65);
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 8px 20px rgba(20,30,40,0.08);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:12px;
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .flower-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 14px 36px rgba(20,30,40,0.12)
+    }
+
+    svg{width:140px;height:140px;display:block}
+
+    .stem{transform-origin:50% 0%;animation:sway 4s ease-in-out infinite}
+    @keyframes sway{
+      0%{transform:rotate(-3deg)}
+      50%{transform:rotate(3deg)}
+      100%{transform:rotate(-3deg)}
+    }
+
+    .petal{transform-origin:50% 70%;animation:petalBeat 3.4s ease-in-out infinite}
+    @keyframes petalBeat{
+      0%{transform:scale(1)}
+      50%{transform:scale(1.05)}
+      100%{transform:scale(1)}
+    }
+
+    /* Mensaje romántico */
+    .mensaje{
+      margin-top:10px; /* sube mas */
+      font-size: 15px;  /* mas pequeño*/
+      font-weight:500; /* un poco mas fino */
+      color:#5a4500;
+      text-align:center;
+      max-width:700px;
+      line-height:1.3; /* separa menos la linea*/
+    }
+
+    .heart{
+      font-size:48px;
+      margin-top:15px;
+      cursor:pointer;
+      animation:beat 1.5s infinite;
+    }
+    @keyframes beat{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.2)}
+    }
+
+    .flower-img {
+  width: 250px;    /* ancho fijo más pequeño */
+  height: auto;    /* mantiene proporción */
+  border-radius: 12px; /* opcional: bordes redondeados */
+  box-shadow: 0 8px 20px rgba(52, 109, 166, 0.15); /* sombra bonita */
+  
+}
+
+
+  </style>
+</head>
+<body>
+<div class="garden">
+  <div class="flower-card">
+    <!-- Reemplazamos el SVG por la imagen -->
+    <img src="flores.png.jpg" alt="ROSAS ROJAS" class="flower-img">
+        <g class="stem" transform="translate(60,40)">
+          <path d="M0 20 C2 40 2 80 0 120" stroke="var(--stem)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M-2 68 C-24 80 -38 62 -28 54 C-18 46 -8 58 -2 68" fill="var(--leaf)"/>
+        </g>
+        <g transform="translate(60,40)">
+          <ellipse class="petal" cx="0" cy="-18" rx="12" ry="26" fill="var(--petal)"/>
+          <ellipse class="petal" cx="18" cy="0" rx="12" ry="26" fill="var(--petal)" transform="rotate(90)"/>
+          <ellipse class="petal" cx="0" cy="18" rx="12" ry="26" fill="var(--petal)" transform="rotate(180)"/>
+          <ellipse class="petal" cx="-18" cy="0" rx="12" ry="26" fill="var(--petal)" transform="rotate(270)"/>
+          <circle cx="0" cy="0" r="10" fill="var(--center)" stroke="#8c5a00" stroke-width="1"/>
+        </g>
+      </svg>
+      <div class="label">💞 ESTE DETALLE ES PARA TI MI REINA ❤️  </div>
+    </div>
+  </div>
+
+  <div class="mensaje">
+  Estas flores son para ti, desde que llegaste a mi vida todo cambió, y contigo aprendí lo que es tener paz, lo que es sonreír sin razón y eres esa persona que hace que cada día tenga sentido, que me motiva a ser mejor y que convierte cualquier momento en algo especial, no hay dia que no te piense ni noche que no te sueñe en tus brazos son mi lugar seguro y a tu lado mi alegría de todos los dias. <br><br>
+Amo tu forma de ser, tu risa, tus locuras, tus celos y hasta tus silencios, me encanta cómo logras tranquilizarme solo con mirarme, y cómo haces que todo lo malo parezca tan pequeño cuando estás a mi lado. No sé qué pasará en el futuro, pero sí sé que quiero seguir caminando contigo, aprendiendo, soñando y amándote cada día más. Porque contigo descubrí que el amor no se busca, se encuentra… y yo te encontré a ti, TE AMO MUCHO cada latido de mi corazon late por ti en cada instante
+    <br><br> Porque iluminas mi vida como el sol y llenas mis días de alegría.
+  </div>
+
+  <div class="heart" onclick="alert('Te amo 💛')">❤️</div>
+
+  <!-- Música de fondo -->
+  <audio id = "musica" loop>
+    <source src="Te Regalo Una Rosa.mp3.mp3" type="audio/mpeg">
+  </audio>
+  <button onclick="document.getElementById('musica').play()">🎵 Reproducir Música</button>
+</body>
+</html>
